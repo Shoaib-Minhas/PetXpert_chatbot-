@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center px-4 bg-surface-secondary">
+    <div class="w-full max-w-md">
+        <!-- Card -->
+        <div class="bg-surface rounded-2xl shadow-card border border-divider p-8">
+            <!-- Logo -->
+            <div class="text-center mb-6" data-sr="top">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-100 mb-4">
+                    <span class="text-3xl">🐾</span>
+                </div>
+                <h1 class="text-2xl font-heading font-bold text-text-primary">PetXpert</h1>
+                <p class="text-text-muted text-sm mt-1.5">Sign in to your account</p>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+            <div class="mb-5 space-y-2">
+                {% for message in messages %}
+                <div class="px-4 py-2.5 rounded-lg text-sm font-medium
+                    {% if message.tags == 'error' %}bg-error/5 border border-error/20 text-error
+                    {% elif message.tags == 'success' %}bg-success/5 border border-success/20 text-success
+                    {% else %}bg-surface-secondary border border-divider text-text-secondary{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Login Form -->
+            <form method="POST" class="space-y-4" data-sr="bottom">
+                {% csrf_token %}
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-text-primary mb-1.5">Email</label>
+                    <input
+                        type="email" id="email" name="email" required autofocus
+                        class="w-full bg-surface border border-divider text-text-primary rounded-xl px-4 py-2.5 text-sm
+                               placeholder-text-muted outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+                               transition-all duration-200"
+                        placeholder="you@example.com"
+                    >
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-text-primary mb-1.5">Password</label>
+                    <input
+                        type="password" id="password" name="password" required
+                        class="w-full bg-surface border border-divider text-text-primary rounded-xl px-4 py-2.5 text-sm
+                               placeholder-text-muted outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+                               transition-all duration-200"
+                        placeholder="Enter your password"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-press w-full px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl
+                           font-medium transition-all duration-200 text-sm shadow-sm hover:shadow-md"
+                >
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Register link -->
+            <p class="text-center text-sm text-text-muted mt-6">
+                Don't have an account?
+                <a href="{% url 'register_page' %}" class="text-primary-600 hover:text-primary-700 font-medium transition-colors">
+                    Create one
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ScrollReveal animations
+    if (typeof ScrollReveal !== 'undefined') {
+        ScrollReveal().reveal('[data-sr="top"]', {
+            origin: 'top', distance: '30px', duration: 600, delay: 100
+        });
+        ScrollReveal().reveal('[data-sr="bottom"]', {
+            origin: 'bottom', distance: '30px', duration: 600, delay: 200
+        });
+    }
+</script>
+{% endblock %}

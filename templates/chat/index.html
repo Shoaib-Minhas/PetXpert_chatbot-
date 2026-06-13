@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<div class="flex flex-col h-screen overflow-hidden bg-surface-secondary">
+
+    <!-- ====== NAVBAR ====== -->
+    <nav class="navbar sticky top-0 z-20">
+        <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center">
+                    <span class="text-base">🐾</span>
+                </div>
+                <span class="text-lg font-heading font-semibold text-text-primary">PetXpert</span>
+            </div>
+
+            <!-- User Avatar -->
+            <div id="user-avatar" class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center" title="{{ user_email }}">
+                <span class="text-sm font-semibold text-primary-600">{{ user_email.0|upper }}</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====== FLOATING NEW CHAT BUTTON ====== -->
+    <button id="btn-new-chat" class="btn-new-chat" title="New Consultation">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span class="btn-new-chat-text">New Chat</span>
+    </button>
+
+    <!-- ====== CHAT AREA ====== -->
+    <main id="messages-area" class="flex-1 overflow-y-auto px-4 md:px-8 py-6">
+        <div class="max-w-3xl mx-auto">
+
+            <!-- Welcome screen -->
+            <div id="welcome-screen" class="flex flex-col items-center justify-center text-center py-20">
+                <div class="w-20 h-20 rounded-2xl bg-primary-100 flex items-center justify-center mb-5">
+                    <span class="text-4xl">🐾</span>
+                </div>
+                <h2 class="text-2xl font-heading font-semibold text-text-primary mb-2">
+                    Welcome to PetXpert
+                </h2>
+                <p class="text-text-secondary text-sm max-w-md">
+                    I'm your AI veterinary assistant. Describe your pet's symptoms
+                    and I'll help identify potential issues and treatment options.
+                </p>
+            </div>
+
+            <!-- Messages container -->
+            <div id="messages-container" class="hidden"></div>
+
+            <!-- Thinking indicator -->
+            <div id="thinking-indicator" class="hidden">
+                <div class="flex gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center border border-divider">
+                        <i data-lucide="stethoscope" class="w-4 h-4 text-primary-600"></i>
+                    </div>
+                    <div class="bg-surface border border-divider rounded-2xl rounded-tl-md px-4 py-3 flex items-center gap-1.5 shadow-sm">
+                        <span class="text-text-muted text-xs">Thinking</span>
+                        <span class="thinking-dot"></span>
+                        <span class="thinking-dot"></span>
+                        <span class="thinking-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error banner -->
+            <div id="error-banner" class="hidden bg-error/5 border border-error/20 rounded-lg px-4 py-2.5 text-sm text-error mb-4"></div>
+
+        </div>
+    </main>
+
+    <!-- ====== INPUT AREA ====== -->
+    <div class="input-container sticky bottom-0 z-10 px-4 py-3">
+        <div class="max-w-3xl mx-auto">
+
+            <!-- Image preview -->
+            <div id="image-preview-container" class="hidden mb-2"></div>
+
+            <div class="flex items-end gap-2">
+                <!-- Image upload button -->
+                <input type="file" id="image-input" accept="image/*" class="hidden">
+                <button
+                    id="btn-image-upload"
+                    class="btn-press w-10 h-10 rounded-xl bg-surface-secondary hover:bg-surface-hover flex items-center justify-center flex-shrink-0 border border-divider transition-colors"
+                    title="Upload symptom photo"
+                >
+                    <i data-lucide="image-plus" class="w-5 h-5 text-text-muted"></i>
+                </button>
+
+                <!-- Text input -->
+                <div class="flex-1 relative">
+                    <textarea
+                        id="message-input"
+                        rows="1"
+                        placeholder="Describe your pet's symptoms..."
+                        class="w-full bg-surface border border-divider text-text-primary rounded-xl px-4 py-2.5 text-sm
+                               placeholder-text-muted resize-none outline-none
+                               focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+                               transition-all duration-200"
+                    ></textarea>
+                </div>
+
+                <!-- Send button -->
+                <button
+                    id="btn-send"
+                    class="btn-press w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center
+                           hover:bg-primary-700 disabled:opacity-40 disabled:cursor-not-allowed
+                           transition-all duration-200 flex-shrink-0"
+                    title="Send message"
+                >
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Disclaimer -->
+            <p class="text-[11px] text-text-muted mt-2 text-center">
+                ⚠ AI-generated advice is not a substitute for professional veterinary care.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Loading overlay for send -->
+<div id="sending-overlay" class="hidden fixed inset-0 bg-black/10 z-50 pointer-events-none flex items-center justify-center">
+    <div class="bg-surface rounded-2xl px-6 py-4 text-sm text-text-secondary shadow-elevated border border-divider">
+        Sending...
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Pass Django context to JS
+    window.VETAI_CONFIG = {
+        apiBaseUrl: '/api/v1',
+        csrfToken: '{{ csrf_token }}',
+        userEmail: '{{ user_email }}',
+        accessToken: '{{ jwt_access_token }}',
+        refreshToken: '{{ jwt_refresh_token }}',
+    };
+</script>
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

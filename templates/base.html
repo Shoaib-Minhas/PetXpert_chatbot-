@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetXpert — Pet Health Chatbot</title>
+    <meta name="description" content="AI-powered veterinary assistant for pet health concerns, symptoms, and treatment guidance.">
+    <meta name="theme-color" content="#0066CC">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#E8F0FE',
+                            100: '#D2E3FC',
+                            200: '#A8C9FA',
+                            300: '#7AAFF7',
+                            400: '#4F97F2',
+                            500: '#1E88E5',
+                            600: '#0066CC',
+                            700: '#0052A3',
+                            800: '#003D7A',
+                            900: '#002952',
+                        },
+                        surface: {
+                            DEFAULT: '#FFFFFF',
+                            secondary: '#F5F7FA',
+                            hover: '#EEF1F5',
+                        },
+                        accent: {
+                            DEFAULT: '#1E88E5',
+                            light: '#E8F0FE',
+                        },
+                        text: {
+                            primary: '#1A1A2E',
+                            secondary: '#4B5563',
+                            muted: '#8B95A5',
+                        },
+                        divider: '#E0E7FF',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        error: '#EF4444',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    borderRadius: {
+                        'xl': '0.75rem',
+                        '2xl': '1rem',
+                    },
+                    boxShadow: {
+                        'card': '0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
+                        'elevated': '0 4px 12px rgba(0, 0, 0, 0.08)',
+                        'bubble-user': '0 1px 3px rgba(0, 102, 204, 0.15)',
+                        'bubble-ai': '0 1px 3px rgba(0, 0, 0, 0.06)',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- TailwindCSS Plugins via CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+
+    <!-- Fonts: Poppins (headings), Inter (body), JetBrains Mono (code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+    <!-- Custom Styles -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-surface-secondary text-text-secondary font-body antialiased min-h-screen">
+    {% block body %}{% endblock %}
+
+    <!-- Initialize Lucide icons -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

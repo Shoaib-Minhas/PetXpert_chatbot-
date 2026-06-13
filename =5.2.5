@@ -1,0 +1,57 @@
+Requirement already satisfied: Django in .\venv\Lib\site-packages (5.2.15)
+Collecting djangorestframework
+  Using cached djangorestframework-3.17.1-py3-none-any.whl.metadata (7.9 kB)
+Collecting djangorestframework-simplejwt
+  Using cached djangorestframework_simplejwt-5.5.1-py3-none-any.whl.metadata (4.6 kB)
+Collecting django-cors-headers
+  Using cached django_cors_headers-4.9.0-py3-none-any.whl.metadata (16 kB)
+Collecting groq
+  Using cached groq-1.4.0-py3-none-any.whl.metadata (16 kB)
+Requirement already satisfied: Pillow in .\venv\Lib\site-packages (12.2.0)
+Requirement already satisfied: numpy in .\venv\Lib\site-packages (2.4.6)
+Collecting scikit-learn
+  Using cached scikit_learn-1.9.0-cp314-cp314-win_amd64.whl.metadata (11 kB)
+Requirement already satisfied: pgvector in .\venv\Lib\site-packages (0.4.2)
+Requirement already satisfied: python-dotenv in .\venv\Lib\site-packages (1.2.2)
+Requirement already satisfied: gunicorn in .\venv\Lib\site-packages (26.0.0)
+Requirement already satisfied: whitenoise in .\venv\Lib\site-packages (6.12.0)
+Requirement already satisfied: psycopg[binary] in .\venv\Lib\site-packages (3.3.4)
+Requirement already satisfied: asgiref>=3.8.1 in .\venv\Lib\site-packages (from Django) (3.11.1)
+Requirement already satisfied: sqlparse>=0.3.1 in .\venv\Lib\site-packages (from Django) (0.5.5)
+Requirement already satisfied: tzdata in .\venv\Lib\site-packages (from Django) (2026.2)
+Requirement already satisfied: pyjwt>=1.7.1 in .\venv\Lib\site-packages (from djangorestframework-simplejwt) (2.13.0)
+Requirement already satisfied: psycopg-binary==3.3.4 in .\venv\Lib\site-packages (from psycopg[binary]) (3.3.4)
+Requirement already satisfied: anyio<5,>=3.5.0 in .\venv\Lib\site-packages (from groq) (4.13.0)
+Requirement already satisfied: distro<2,>=1.7.0 in .\venv\Lib\site-packages (from groq) (1.9.0)
+Collecting httpx<1,>=0.23.0 (from groq)
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting pydantic<3,>=1.9.0 (from groq)
+  Using cached pydantic-2.13.4-py3-none-any.whl.metadata (109 kB)
+Requirement already satisfied: sniffio in .\venv\Lib\site-packages (from groq) (1.3.1)
+Requirement already satisfied: typing-extensions<5,>=4.14 in .\venv\Lib\site-packages (from groq) (4.15.0)
+Requirement already satisfied: idna>=2.8 in .\venv\Lib\site-packages (from anyio<5,>=3.5.0->groq) (3.18)
+Requirement already satisfied: certifi in .\venv\Lib\site-packages (from httpx<1,>=0.23.0->groq) (2026.5.20)
+Requirement already satisfied: httpcore==1.* in .\venv\Lib\site-packages (from httpx<1,>=0.23.0->groq) (1.0.9)
+Requirement already satisfied: h11>=0.16 in .\venv\Lib\site-packages (from httpcore==1.*->httpx<1,>=0.23.0->groq) (0.16.0)
+Requirement already satisfied: annotated-types>=0.6.0 in .\venv\Lib\site-packages (from pydantic<3,>=1.9.0->groq) (0.7.0)
+Requirement already satisfied: pydantic-core==2.46.4 in .\venv\Lib\site-packages (from pydantic<3,>=1.9.0->groq) (2.46.4)
+Requirement already satisfied: typing-inspection>=0.4.2 in .\venv\Lib\site-packages (from pydantic<3,>=1.9.0->groq) (0.4.2)
+Requirement already satisfied: scipy>=1.10.0 in .\venv\Lib\site-packages (from scikit-learn) (1.17.1)
+Requirement already satisfied: joblib>=1.4.0 in .\venv\Lib\site-packages (from scikit-learn) (1.5.3)
+Requirement already satisfied: narwhals>=2.0.1 in .\venv\Lib\site-packages (from scikit-learn) (2.22.1)
+Requirement already satisfied: threadpoolctl>=3.5.0 in .\venv\Lib\site-packages (from scikit-learn) (3.6.0)
+Requirement already satisfied: packaging in .\venv\Lib\site-packages (from gunicorn) (26.2)
+Using cached djangorestframework-3.17.1-py3-none-any.whl (898 kB)
+Using cached djangorestframework_simplejwt-5.5.1-py3-none-any.whl (107 kB)
+Using cached django_cors_headers-4.9.0-py3-none-any.whl (12 kB)
+Using cached groq-1.4.0-py3-none-any.whl (143 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached pydantic-2.13.4-py3-none-any.whl (472 kB)
+Using cached scikit_learn-1.9.0-cp314-cp314-win_amd64.whl (8.3 MB)
+Installing collected packages: scikit-learn, pydantic, httpx, djangorestframework, django-cors-headers, groq, djangorestframework-simplejwt
+ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device: 'C:\\Users\\MUHAMMAD SHOAIB\\Desktop\\New folder\\pet-health-chatbot-django\\venv\\Lib\\site-packages\\scikit_learn-1.9.0.dist-info\\INSTALLERlxjte052.tmp'
+
+
+
+[notice] A new release of pip is available: 26.1.1 -> 26.1.2
+[notice] To update, run: python.exe -m pip install --upgrade pip

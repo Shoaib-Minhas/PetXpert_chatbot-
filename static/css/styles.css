@@ -1,0 +1,452 @@
+/* ==========================================================================
+   PetXpert — Medical Dashboard Design System & Custom Styles
+   ========================================================================== */
+
+/* ── Design Tokens ──────────────────────────────────────────────────────── */
+:root {
+    /* Primary */
+    --primary: #0066CC;
+    --primary-light: #1E88E5;
+    --primary-dark: #0052A3;
+    --primary-bg: #E8F0FE;
+
+    /* Surface */
+    --bg: #FFFFFF;
+    --bg-secondary: #F5F7FA;
+    --bg-hover: #EEF1F5;
+
+    /* Text */
+    --text-primary: #1A1A2E;
+    --text-secondary: #4B5563;
+    --text-muted: #8B95A5;
+
+    /* Borders & Dividers */
+    --border: #E0E7FF;
+    --border-light: #EEF1F5;
+
+    /* Semantic */
+    --success: #10B981;
+    --success-bg: #ECFDF5;
+    --warning: #F59E0B;
+    --error: #EF4444;
+    --error-bg: #FEF2F2;
+
+    /* Disease colors */
+    --disease-skin: #F59E0B;
+    --disease-ear: #F97316;
+    --disease-eye: #3B82F6;
+    --disease-parasite: #EF4444;
+    --disease-digestive: #A855F7;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --shadow-user: 0 1px 3px rgba(0, 102, 204, 0.15);
+    --shadow-ai: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 300ms ease;
+
+    /* Border radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    --radius-2xl: 1rem;
+    --radius-full: 9999px;
+}
+
+/* ── Base Styles ──────────────────────────────────────────────────────── */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+}
+
+code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D1D5DB;
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9CA3AF;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #D1D5DB transparent;
+}
+
+/* ── Focus Visible ────────────────────────────────────────────────────── */
+:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}
+
+/* ── Selection ────────────────────────────────────────────────────────── */
+::selection {
+    background: rgba(0, 102, 204, 0.15);
+    color: var(--text-primary);
+}
+
+/* ── Animations ───────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.3s ease forwards;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.3s ease forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.25s ease forwards;
+}
+
+/* ── Navbar ────────────────────────────────────────────────────────────── */
+.navbar {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ── Floating New Chat Button ──────────────────────────────────────────── */
+.btn-new-chat {
+    position: fixed;
+    top: 5rem;
+    right: 1.5rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    font-size: 0.875rem;
+    box-shadow: 0 4px 16px rgba(0, 102, 204, 0.3);
+    transition: all var(--transition-normal);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-new-chat:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-new-chat:active {
+    transform: scale(0.97);
+}
+
+/* ── Message Bubbles ──────────────────────────────────────────────────── */
+.message-user {
+    animation: slideInRight 0.25s ease forwards;
+}
+
+.message-assistant {
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+.message-bubble-user {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: var(--radius-2xl);
+    border-top-right-radius: 0;
+    box-shadow: var(--shadow-user);
+}
+
+.message-bubble-ai {
+    background: var(--bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    border-top-left-radius: 0;
+    box-shadow: var(--shadow-ai);
+}
+
+.message-bubble a {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+.message-bubble code {
+    background: rgba(0, 0, 0, 0.04);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: var(--text-primary);
+}
+
+.message-bubble pre {
+    background: var(--bg-secondary);
+    padding: 12px;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.message-bubble ul, .message-bubble ol {
+    padding-left: 1.5em;
+    margin: 4px 0;
+}
+
+.message-bubble li {
+    margin: 2px 0;
+}
+
+.message-bubble p {
+    margin: 4px 0;
+}
+
+.message-bubble strong {
+    color: inherit;
+    font-weight: 600;
+}
+
+/* ── Timestamp ─────────────────────────────────────────────────────────── */
+.message-timestamp {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ── Typing / Thinking Animation ──────────────────────────────────────── */
+.thinking-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: pulse-dot 1.4s infinite;
+}
+
+.thinking-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* ── Diagnosis Card ───────────────────────────────────────────────────── */
+.diagnosis-card {
+    animation: fadeInUp 0.4s ease forwards;
+    border-radius: var(--radius-lg);
+    border-width: 1px;
+    padding: 1rem;
+    margin-top: 0.75rem;
+}
+
+.diagnosis-card.skin {
+    background: rgba(245, 158, 11, 0.06);
+    border-color: rgba(245, 158, 11, 0.2);
+    color: #B45309;
+}
+
+.diagnosis-card.ear {
+    background: rgba(249, 115, 22, 0.06);
+    border-color: rgba(249, 115, 22, 0.2);
+    color: #C2410C;
+}
+
+.diagnosis-card.eye {
+    background: rgba(59, 130, 246, 0.06);
+    border-color: rgba(59, 130, 246, 0.2);
+    color: #1D4ED8;
+}
+
+.diagnosis-card.parasite {
+    background: rgba(239, 68, 68, 0.06);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: #B91C1C;
+}
+
+.diagnosis-card.digestive {
+    background: rgba(168, 85, 247, 0.06);
+    border-color: rgba(168, 85, 247, 0.2);
+    color: #7E22CE;
+}
+
+/* ── Input Area ────────────────────────────────────────────────────────── */
+.input-container {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+}
+
+textarea:focus {
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+}
+
+/* ── Streaming Cursor ─────────────────────────────────────────────────── */
+.streaming-cursor::after {
+    content: '\25CA';
+    animation: pulse-dot 1s infinite;
+    color: var(--primary);
+}
+
+/* ── Image Preview ────────────────────────────────────────────────────── */
+.image-preview {
+    position: relative;
+    display: inline-block;
+}
+
+.image-preview img {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+.image-preview .remove-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background: var(--error);
+    color: #FFF;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.image-preview .remove-btn:hover {
+    background: #DC2626;
+}
+
+/* ── Button Click Feedback ────────────────────────────────────────────── */
+.btn-press:active {
+    transform: scale(0.97);
+    transition: transform var(--transition-fast);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .btn-new-chat {
+        top: auto;
+        bottom: 6rem;
+        right: 1rem;
+        padding: 0.75rem;
+        border-radius: 50%;
+    }
+
+    .btn-new-chat .btn-new-chat-text {
+        display: none;
+    }
+
+    .message-bubble-user,
+    .message-bubble-ai {
+        max-width: 85% !important;
+    }
+}
+
+/* ── Reduced Motion ───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
